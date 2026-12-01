@@ -180,6 +180,16 @@
       "genre": "shortdrama"
     },
     {
+      "key": "jsdb",
+      "name": "金陵 • 影视",
+      "type": 3,
+      "api": "./py/jsdb.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1
+    },
+    {
       "key": "热播影视",
       "name": "热播 • APP",
       "type": 3,

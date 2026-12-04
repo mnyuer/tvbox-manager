@@ -1,5 +1,5 @@
 {
-  "spider": "https://mnyuer.github.io/tvbox-manager/jar/spider.jar;md5;532f1eda7e59efac9736776f26709235",
+  "spider": "https://mnyuer.github.io/tvbox-manager/jar/spider.jar;md5;bfdac9a726aa47271524507d0e62b8e7",
   "lives": [
     {
       "name": "migu",
@@ -618,24 +618,6 @@
           "https://tv.yydsys.top",
           "https://tv.yydsys.cc",
           "https://tv.214521.xyz"
-        ]
-      },
-      "timeout": 60
-    },
-    {
-      "key": "八零",
-      "name": "八零 • 4K",
-      "type": 3,
-      "api": "csp_PanWebShare",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "changeable": 1,
-      "ext": {
-        "site": [
-          "https://woog.nxog.eu.org",
-          "https://ogkk.nxog.eu.org",
-          "https://woog.430520.xyz"
         ]
       },
       "timeout": 60

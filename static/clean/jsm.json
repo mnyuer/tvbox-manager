@@ -1,5 +1,5 @@
 {
-  "spider": "https://mnyuer.github.io/tvbox-manager/jar/spider.jar;md5;1e968489b9ec3fe32f68dcabf95581bb",
+  "spider": "https://mnyuer.github.io/tvbox-manager/jar/spider.jar;md5;eed94600331e52c853b7d62f621967c8",
   "lives": [
     {
       "name": "migu",
@@ -200,15 +200,6 @@
       "ext": {
         "url": "http://v.rbotv.cn"
       }
-    },
-    {
-      "key": "未来",
-      "name": "未来 • APP",
-      "type": 3,
-      "api": "csp_AppWL",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 0
     },
     {
       "key": "快映fox",

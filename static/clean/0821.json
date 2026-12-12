@@ -472,8 +472,7 @@
       "key": "Jrsjs",
       "name": "⚽Jrs┃球迷",
       "type": 3,
-      "api": "https://gh-proxy.net/https://raw.githubusercontent.com/fantaiying7/EXT/refs/heads/main/drpy2.min.js",
-      "ext": "https://gh-proxy.net/https://raw.githubusercontent.com/fantaiying7/EXT/refs/heads/main/jrk.js",
+      "api": "./js/JRKAN直播.js",
       "style": {
         "type": "list"
       },
@@ -486,8 +485,7 @@
       "key": "酷奇",
       "name": "🎤酷奇┃MV",
       "type": 3,
-      "api": "https://gh-proxy.net/https://raw.githubusercontent.com/fantaiying7/EXT/refs/heads/main/drpy2.min.js",
-      "ext": "https://gh-proxy.net/https://raw.githubusercontent.com/fantaiying7/EXT/refs/heads/main/酷奇MV.js",
+      "api": "./js/酷奇MV.js",
       "style": {
         "type": "rect",
         "ratio": 1.597
@@ -517,8 +515,7 @@
       "key": "虎牙直播js",
       "name": "🐯虎牙┃直播",
       "type": 3,
-      "api": "https://gh-proxy.net/https://raw.githubusercontent.com/fantaiying7/EXT/refs/heads/main/drpy2.js",
-      "ext": "https://gh-proxy.net/https://raw.githubusercontent.com/fantaiying7/EXT/refs/heads/main/huya2.js",
+      "api": "./js/虎牙直播.js",
       "style": {
         "type": "rect",
         "ratio": 1.755
@@ -533,8 +530,7 @@
       "key": "斗鱼js",
       "name": "🐟斗鱼┃直播",
       "type": 3,
-      "api": "https://gh-proxy.net/https://raw.githubusercontent.com/fantaiying7/EXT/refs/heads/main/drpy2.min.js",
-      "ext": "https://gh-proxy.net/https://raw.githubusercontent.com/fantaiying7/EXT/refs/heads/main/斗鱼直播.js",
+      "api": "./js/斗鱼直播.js",
       "style": {
         "type": "rect",
         "ratio": 1.755
@@ -865,13 +861,12 @@
       "key": "drpy_js_JustLive",
       "name": "直播┃JustLive[js]",
       "type": 3,
-      "api": "./lib/drpy2.min.js",
+      "api": "./js/JustLive.js",
       "style": {
         "type": "rect",
         "ratio": 1.597
       },
-      "changeable": 0,
-      "ext": "./js/JustLive.js"
+      "changeable": 0
     },
     {
       "key": "drpy_js_斗鱼直播",
@@ -908,12 +903,6 @@
       "type": 3,
       "api": "./js/兔小贝.js",
       "changeable": 0
-    },
-    {
-      "key": "drpy_js_AnFuns",
-      "name": "动漫┃AnFuns[js]",
-      "type": 3,
-      "api": "./js/AnFuns.js"
     },
     {
       "key": "drpy_js_NyaFun",
@@ -987,13 +976,6 @@
       "name": "音频┃DJ音乐[js]",
       "type": 3,
       "api": "./js/DJ音乐.js",
-      "changeable": 0
-    },
-    {
-      "key": "drpy_js_短视频",
-      "name": "聚合┃短视频[js]",
-      "type": 3,
-      "api": "./js/短视频.js",
       "changeable": 0
     },
     {

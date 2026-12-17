@@ -1,5 +1,5 @@
 {
-  "spider": "https://mnyuer.github.io/tvbox-manager/jar/spider.jar;md5;d2adf78c0b09170e3edb0c8dfc897ec6",
+  "spider": "https://mnyuer.github.io/tvbox-manager/jar/spider.jar;md5;bdad398303a38c5ae0715baf490fa484",
   "lives": [
     {
       "name": "live",
@@ -592,8 +592,8 @@
       "changeable": 1,
       "ext": {
         "site": [
-          "http://oo.sduc.site",
-          "http://sd.sduc.site"
+          "http://sd.sduc.live",
+          "http://go.sduc.store"
         ]
       },
       "timeout": 60

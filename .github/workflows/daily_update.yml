@@ -26,6 +26,9 @@ jobs:
         env:
           GH_USER: ${{ github.repository_owner }}
           REPO: ${{ github.event.repository.name }}
+          # 对外订阅域名：默认走 Cloudflare 加速域名，避免 github.io 国内 DNS 污染。
+          # 需要切换时，在仓库 Settings → Secrets and variables → Variables 新建 SUB_BASE 覆盖即可。
+          SUB_BASE: ${{ vars.SUB_BASE || 'https://sub.mzw.de5.net/tvbox' }}
         run: python3 scripts/github_update.py
 
       - name: Commit & push

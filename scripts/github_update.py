@@ -11,13 +11,26 @@ Downloads, cleans JSON sources, fetches JARs, generates multi.json.
   3. 不再静默失败：写 run_status.txt，由 workflow 决定是否把任务标红。
      分级：核心源（jsm/0821/jar）失败 → FAILED 标红；镜像类（migu）降级 → WARN，
      保留保护闸门但不让任务变红（2026-10-15 按用户要求，避免每天收失败邮件）。
+
+2026-12-24 新增：
+  4. 对外订阅域名参数化（SUB_BASE）。国内直连 github.io 存在 DNS 污染，
+     设置 SUB_BASE 后，multi.json、单源 JSON 的 spider 字段、jar 路径全部统一走
+     该域名；留空则回退到 GitHub Pages，保持向后兼容。
 """
 import json, os, re, pathlib, sys, time, urllib.request
 
 GH_USER = os.environ.get("GH_USER", "mnyuer")
 REPO = os.environ.get("REPO", "tvbox-manager")
-JAR_BASE = f"https://{GH_USER}.github.io/{REPO}/jar"
-RAW_BASE = f"https://{GH_USER}.github.io/{REPO}/static/clean"
+
+# 对外订阅根地址，例如 https://sub.mzw.de5.net/tvbox
+# 留空时回退到 https://<GH_USER>.github.io/<REPO>
+SUB_BASE = os.environ.get("SUB_BASE", "").strip().rstrip("/")
+if SUB_BASE:
+    JAR_BASE = f"{SUB_BASE}/jar"
+    RAW_BASE = f"{SUB_BASE}/static/clean"
+else:
+    JAR_BASE = f"https://{GH_USER}.github.io/{REPO}/jar"
+    RAW_BASE = f"https://{GH_USER}.github.io/{REPO}/static/clean"
 
 WORK = pathlib.Path(".")
 CLEAN = WORK / "static" / "clean"
@@ -116,7 +129,7 @@ for sid, cands, _ in SOURCES:
             print(f"  parse FAILED: {e}")
             continue
 
-    # 把 spider 的本地相对路径改写成 GitHub Pages 地址
+    # 把 spider 的本地相对路径改写成对外订阅域名（SUB_BASE 或 GitHub Pages）
     sp = d.get("spider", "")
     if sp:
         new_parts = []
@@ -156,7 +169,7 @@ for f in sorted(CLEAN.glob("*.json")):
     urls_out.append({"url": f"{RAW_BASE}/{sid}.json", "name": names_map.get(sid, sid)})
 
 (WORK / "multi.json").write_text(json.dumps({"urls": urls_out}, ensure_ascii=False, indent=2))
-print(f"\nmulti.json: {len(urls_out)} sources")
+print(f"\nmulti.json ({RAW_BASE}): {len(urls_out)} sources")
 
 # ── 镜像 Migu 直播源 ──
 # 注意：develop202/migu_video 已改版，interface.txt 现在只剩一个 #EXTM3U 头（约 469 字节、
